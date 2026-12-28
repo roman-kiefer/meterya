@@ -1,1 +1,7 @@
 .vscode
+.env.local
+.env.bridge
+.env.production
+runtime.yaml
+*.key
+*.enc

@@ -1,0 +1,15 @@
+# Overlay for the existing Keycloak installation and PostgreSQL volume.
+services:
+  api:
+    environment:
+      AUTH_MODE: bridge
+      AUTH_ENCRYPTION_KEY: ${AUTH_ENCRYPTION_KEY:-}
+      AUTH_ENCRYPTION_KEY_FILE: ${AUTH_ENCRYPTION_KEY_FILE:-}
+      AUTH_PASSWORD_BLOCKLIST_FILE: ${AUTH_PASSWORD_BLOCKLIST_FILE:-}
+      AUTH_MIGRATION_SUBJECTS: ${AUTH_MIGRATION_SUBJECTS:?Set migration cohort}
+      AUTH_PILOT_OIDC_CLIENT_ID: ${AUTH_PILOT_OIDC_CLIENT_ID:?Set dedicated migration client}
+      AUTH_PILOT_OIDC_CLIENT_SECRET: ${AUTH_PILOT_OIDC_CLIENT_SECRET:?Set migration client secret}
+      SMTP_ADDR: ${SMTP_HOST:?}:${SMTP_PORT:?}
+      SMTP_FROM: ${SMTP_FROM:?}
+      SMTP_USER: ${SMTP_USER:?}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?}
